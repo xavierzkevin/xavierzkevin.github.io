@@ -4,34 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Semprotulation, Alisa</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark}
 html,body{height:100%;margin:0;background:#050505;overflow:hidden}
-body{display:flex;align-items:center;justify-content:center;font-family:Caveat,cursive;color:#fff1dc;text-align:center}
+body{display:flex;align-items:center;justify-content:center;font-family:Quicksand,sans-serif;color:#fff1dc;text-align:center}
 #box{position:relative;container-type:inline-size;width:min(100vw,calc(100vh * 1080 / 2340));width:min(100vw,calc(100dvh * 1080 / 2340));aspect-ratio:1080/2340}
 video{width:100%;height:100%;opacity:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
-#hint{position:absolute;inset:0;width:100%;background:none;border:0;color:inherit;font:9cqw Caveat,cursive;cursor:pointer}
-#teks{position:absolute;top:81.5%;left:0;right:0;pointer-events:none}
-h1{font-size:7.4cqw;margin:0}
-p{font-size:4.6cqw;margin:0}
-.t{opacity:0;transition:opacity 1.5s}.on .t{opacity:1}
+#hint{position:absolute;inset:0;width:100%;background:none;border:0;color:inherit;font:700 7cqw Quicksand,sans-serif;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+#buka{position:absolute;top:84%;left:50%;translate:-50% 0;width:27cqw;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2cqw 3cqw #000c);animation:datang 1s cubic-bezier(.2,1.4,.4,1) both,melayang 3s 1s ease-in-out infinite}
+#buka svg{display:block;width:100%}
+#surat{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000a}
+#surat[hidden],#buka[hidden],#hint[hidden]{display:none}
+#kertas{width:80%;box-sizing:border-box;padding:9cqw 7cqw 6cqw;border-radius:2cqw;color:#4a1d24;background:#fff4e4;box-shadow:0 0 0 1.6cqw #c9a476;animation:datang .7s cubic-bezier(.2,1.3,.4,1) both}
+#kertas h1{font-size:6.6cqw;margin:0 0 4cqw}
+#kertas p{font-weight:500;line-height:1.7;font-size:4.8cqw;margin:0 0 3cqw}
+#tutup{font:700 4.6cqw Quicksand,sans-serif;color:inherit;background:none;border:0;border-bottom:2px solid;cursor:pointer;margin-top:4cqw}
+@keyframes datang{from{opacity:0;transform:translateY(20cqw) scale(.3) rotate(-10deg)}}
+@keyframes melayang{50%{transform:translateY(-1.5cqw) rotate(-2deg)}}
+#surat{overflow:hidden}
+#kertas{max-height:94%;overflow-y:auto}
+#bekal,#tutup{display:block;margin:4cqw auto 0}
+#bekal{font:700 4.6cqw Quicksand,sans-serif;color:#4a1d24;background:#ffb3c6;border:0;border-radius:99px;padding:3cqw 6cqw;cursor:pointer}
+#bekal[hidden],#daftar[hidden]{display:none}
+.judul{display:flex;justify-content:space-between;align-items:center;gap:2cqw;font-weight:700;font-size:4.2cqw;min-height:8cqw}
+#hati{color:#ffb3c6;font-size:6cqw;white-space:nowrap}
+#daftar label{display:flex;align-items:center;gap:3cqw;min-height:11cqw;font-size:4.8cqw;cursor:pointer}
+#daftar input{appearance:none;-webkit-appearance:none;flex:none;width:6.4cqw;height:6.4cqw;margin:0;border:.6cqw solid #fdf0ec;border-radius:1.6cqw;display:grid;place-content:center;cursor:pointer}
+#daftar input:checked{background:#fadbe2;border-color:#ffb3c6}
+#daftar input:checked::after{content:"✓";color:#5a4247;font:700 5cqw sans-serif}
+#daftar input:checked+span{text-decoration:line-through;color:#e5c3c9}
+.ledak{position:absolute;left:50%;top:50%;pointer-events:none}
+/* surat = kertas binder */
+#kertas{position:relative;width:86%;padding:8cqw 6cqw 8cqw 15cqw;box-shadow:0 2cqw 5cqw #0008;background:
+ linear-gradient(#0000 3cqw,#8d8d93 3.2cqw,#f6f6f8 3.9cqw,#8d8d93 4.6cqw,#0000 4.8cqw) 0 0/6cqw 8cqw repeat-y,
+ radial-gradient(circle at 5cqw 50%,#4a3b36 1.4cqw,#0000 1.55cqw) 0 0/100% 8cqw repeat-y,
+ linear-gradient(90deg,#0000 11cqw,#e58b9c 11cqw 11.4cqw,#0000 11.4cqw),
+ repeating-linear-gradient(#0000 0 7.7cqw,#c5d3e3 7.7cqw 8cqw),#fffaf0}
+#kertas h1{line-height:8cqw;margin:0 0 8cqw}
+#kertas p{line-height:8cqw;margin:0}
+/* checklist = sticky note pink */
+#daftar{position:relative;margin:7cqw 0 2cqw;padding:6cqw 4cqw 4cqw;text-align:left;color:#5a2435;background:linear-gradient(170deg,#ffc9d8,#ffabc2);transform:rotate(-2deg);box-shadow:1cqw 2cqw 3cqw #0004}
+#daftar::before{content:"";position:absolute;top:-3cqw;left:50%;width:22cqw;height:6cqw;margin-left:-11cqw;background:#fff6dca8;transform:rotate(3deg);box-shadow:0 .4cqw 1cqw #0002}
+.judul{margin-bottom:2cqw}
+#hati{color:#d9365f}
+#daftar input{border-color:#7a3147}
+#daftar input:checked{background:#fff0f4;border-color:#d9365f}
+#daftar input:checked+span{color:#8d4b5f}
 </style>
 </head>
 <body>
 <div id="box">
 <video id="v" src="bunga.mp4" muted playsinline preload="auto"></video>
-<div id="teks">
-<h1 class="t">Semprotulation, Alisa</h1>
-<p class="t">So proud of u, semoga lancar step berikutnya</p>
-<p class="t">-K</p>
-</div>
+<canvas id="fx"></canvas>
 <button id="hint">Buat Alisa</button>
+<button id="buka" aria-label="Buka surat" hidden><svg viewBox="0 0 120 84">
+<defs><linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9a476"/><stop offset="1" stop-color="#8d6a48"/></linearGradient>
+<pattern id="g" width="3" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 .5h2" stroke="#3b2414" stroke-width=".7" opacity=".35"/></pattern></defs>
+<path d="M4 8L116 5L118 78L3 80Z" fill="url(#k)"/>
+<path d="M3 80L52 40M118 78L68 40" stroke="#6d4d31" fill="none"/>
+<path d="M4 8L60 52L116 5Z" fill="#d6b388" stroke="#7a5737"/>
+<path d="M4 8L116 5L118 78L3 80Z" fill="url(#g)"/>
+<path d="M54 50L37 76L45 74L49 81L62 53M65 50L81 75L74 74L70 80L58 53" fill="#d4717a"/>
+<path d="M48 42Q55 34 64 39Q74 40 72 50Q76 61 63 62Q56 68 50 61Q41 59 45 50Q42 43 48 42Z" fill="#b8374f"/>
+<circle cx="59" cy="51" r="9.5" fill="none" stroke="#8f2439" stroke-width="1.5"/>
+<path d="M59 57C50 51 52 45 56 45Q58.500 45 59 48Q59.500 45 62 45C66 45 68 51 59 57Z" fill="#f6b8b4"/>
+</svg></button>
+<div id="surat" role="dialog" aria-modal="true" aria-labelledby="judul" hidden>
+<div id="kertas">
+<h1 id="judul">Semprotulation, Alisa</h1>
+<p>semangat ya revisi nya, jangan lupa istirahat ya kalo alisa udah cape, semoga proses alisa ke semhas  di permudah, so proud of u:)</p>
+<p>-K</p>
+<button id="bekal">bekal kecil sebelum revisi</button>
+<div id="daftar" hidden>
+<div class="judul"><span>bekal kecil sebelum revisi</span><span id="hati" aria-live="polite">♡♡♡</span></div>
+<label><input type="checkbox"><span>Tarik nafas dulu</span></label>
+<label><input type="checkbox"><span>Minum air putih</span></label>
+<label><input type="checkbox"><span>Senyum</span></label>
+</div>
+<button id="tutup">bunga alisa</button>
+</div>
+</div>
 </div>
 <script>
-hint.onclick=()=>{v.play().then(()=>{hint.hidden=true;v.style.opacity=1}).catch(()=>{hint.textContent="Ketuk sekali lagi"})};
-v.ontimeupdate=()=>{if(v.currentTime>8)document.body.classList.add("on")};
+const c=fx,x=c.getContext('2d'),W=540,H=1170;c.width=W;c.height=H;
+const acak=(a,b)=>a+Math.random()*(b-a);
+const jepit=n=>Math.max(0,Math.min(1,n));
+const daun=Array.from({length:90},(_,i)=>({a:acak(0,6.28),r:acak(130,260),h:Math.random(),k:acak(.7,1.4),s:acak(5,11),w:i%3?'#d9576b':'#f3a6a0'}));
+const kilau=Array.from({length:110},()=>({d:Math.random(),dx:acak(-1,1),dy:acak(-45,45),s:acak(2,6),f:acak(0,6.28)}));
+let t0;
+function gambar(now){
+  t0??=now;
+  const t=(now-t0)/1000;
+  x.clearRect(0,0,W,H);
+  /* cahaya hangat di belakang buket, mekar saat bunga selesai */
+  const terang=.1*jepit(t/3)+.22*Math.exp(-((t-7)**2)/1.2);
+  const g=x.createRadialGradient(270,470,0,270,470,400);
+  g.addColorStop(0,`rgba(255,170,130,${terang})`);g.addColorStop(1,'rgba(255,170,130,0)');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  /* kelopak berputar ditiup angin dari bawah ke atas */
+  const reda=1-jepit((t-8)/3);
+  daun.forEach((q,i)=>{
+    if(i>24&&reda<=0)return;
+    const sudut=q.a+t*1.5*q.k, h=(q.h+t*.13*q.k)%1, dekat=Math.sin(sudut);
+    const besar=q.s*(1+dekat*.35);
+    x.save();x.translate(270+Math.cos(sudut)*q.r*(1.1-h*.3),1100-h*1050+dekat*50);x.rotate(sudut*1.6);
+    x.globalAlpha=jepit(t)*jepit(h*7)*jepit((1-h)*5)*(dekat>0?.95:.45)*(i>24?reda:1);
+    x.fillStyle=q.w;x.beginPath();x.ellipse(0,0,besar,besar*(.2+.4*Math.abs(Math.cos(sudut))),0,0,6.28);x.fill();x.restore();
+  });
+  /* serbuk emas mengikuti buket yang sedang terbentuk */
+  kilau.forEach(q=>{
+    const lahir=.6+q.d*6, umur=t-lahir;
+    const kedip=t>8?Math.max(0,Math.sin(t*2+q.f*3))**6*(q.d>.7):0;
+    const a=umur>0&&umur<1.6?Math.sin(umur/1.6*Math.PI):kedip;
+    if(a<=0)return;
+    const y=960-q.d*780+q.dy-(umur<1.6?umur*40:0), px=270+q.dx*(90+q.d*150), s=q.s*(1+a);
+    x.globalAlpha=a;x.strokeStyle='#ffe2a8';x.lineWidth=1.6;
+    x.beginPath();x.moveTo(px-s,y);x.lineTo(px+s,y);x.moveTo(px,y-s);x.lineTo(px,y+s);x.stroke();
+  });
+  x.globalAlpha=1;
+  if(t>8.5&&surat.hidden)buka.hidden=false;
+  requestAnimationFrame(gambar);
+}
+hint.onclick=()=>{v.play().then(()=>{hint.hidden=true;v.style.opacity=1;requestAnimationFrame(gambar)}).catch(()=>{hint.textContent="Ketuk sekali lagi"})};
 v.onended=()=>{v.currentTime=9;v.play()};
+buka.onclick=()=>{surat.hidden=false;buka.hidden=true;tutup.focus()};
+tutup.onclick=()=>{surat.hidden=true;buka.hidden=false;buka.focus()};
+bekal.onclick=()=>{bekal.hidden=true;daftar.hidden=false;daftar.scrollIntoView({block:'nearest',behavior:'smooth'})};
+function ledakan(){
+  for(let i=0;i<70;i++){
+    const h=document.createElement('span'),a=Math.random()*6.28,r=25+Math.random()*55;
+    h.className='ledak';h.textContent='♥\uFE0E';h.setAttribute('aria-hidden','true');
+    h.style.color=['#ff6b8f','#ffb3c6','#d9364f','#fff0f3'][i%4];
+    h.style.fontSize=4+Math.random()*7+'cqw';
+    surat.append(h);
+    const x=Math.cos(a)*r,y=Math.sin(a)*r*1.5;
+    h.animate([{transform:'translate(-50%,-50%) scale(.2)',opacity:1},
+      {transform:`translate(${x}cqw,${y}cqw) scale(1.3) rotate(${x}deg)`,opacity:1,offset:.6},
+      {transform:`translate(${x*1.15}cqw,${y+25}cqw) scale(1)`,opacity:0}],
+      {duration:1400+Math.random()*900,easing:'cubic-bezier(.15,.7,.3,1)',fill:'both'}).onfinish=()=>h.remove();
+  }
+}
+daftar.onchange=()=>{
+  const n=daftar.querySelectorAll('input:checked').length;
+  hati.textContent=('♥'.repeat(n)+'♡'.repeat(3-n)).replace(/./g,'$&\uFE0E');
+  if(n===3)ledakan();
+};
 </script>
 </body>
 </html>
